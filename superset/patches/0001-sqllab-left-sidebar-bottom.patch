@@ -1,0 +1,51 @@
+diff --git a/superset-frontend/src/SqlLab/components/AppLayout/index.tsx b/superset-frontend/src/SqlLab/components/AppLayout/index.tsx
+index 7059ade143..0f8d835f53 100644
+--- a/superset-frontend/src/SqlLab/components/AppLayout/index.tsx
++++ b/superset-frontend/src/SqlLab/components/AppLayout/index.tsx
+@@ -97,6 +97,7 @@ const AppLayout: React.FC = ({ children }) => {
+     }
+   };
+   const viewItems = views.getViews(ViewLocations.sqllab.rightSidebar) || [];
++  const bonusLeft = views.getViews("sqllab.leftSidebarBottom") || [];
+ 
+   return (
+     <StyledContainer>
+@@ -117,12 +118,32 @@ const AppLayout: React.FC = ({ children }) => {
+           size={leftWidth}
+           min={SQL_EDITOR_LEFTBAR_WIDTH}
+         >
+-          <StyledSidebar>
+-            <SqlEditorLeftBar
+-              key={queryEditorId}
+-              queryEditorId={queryEditorId}
+-            />
+-          </StyledSidebar>
++          <Splitter
++            layout="vertical"
++          >
++            <Splitter.Panel>
++              <StyledSidebar>
++                <SqlEditorLeftBar
++                  key={queryEditorId}
++                  queryEditorId={queryEditorId}
++                />
++              </StyledSidebar>
++            </Splitter.Panel>
++            {bonusLeft.length > 0 && (
++              <Splitter.Panel
++                collapsible={{
++                  start: true,
++                  end: true,
++                  showCollapsibleIcon: true,
++                }}
++              >
++                <ContentWrapper>
++                  <ViewListExtension viewId={"sqllab.leftSidebarBottom"} />
++                </ContentWrapper>
++              </Splitter.Panel>
++            )}
++          </Splitter>
++
+         </Splitter.Panel>
+         <Splitter.Panel className="sqllab-body">{children}</Splitter.Panel>
+         {viewItems.length > 0 && (

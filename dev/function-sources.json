@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "url": "file:///srv/git/functions.git",
+      "path": "src",
+      "link": "https://git.example.com/data/sample-functions/blob/{commit}/{path}#L{line}"
+    },
+    {
+      "url": "file:///srv/git/functions.git",
+      "engine": "oracle",
+      "path": "oracle/db/changelog",
+      "link": "https://git.example.com/data/sample-functions/blob/{commit}/{path}#L{line}"
+    }
+  ],
+  "hide": ["trino/order_margin"]
+}
